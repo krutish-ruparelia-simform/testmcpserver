@@ -1,0 +1,13 @@
+name: default_weekly_report_template
+version: 1
+notes:
+  - Replace this YAML with the exact section and field mapping from your master Excel weekly report.
+  - Keep section titles aligned with your internal reporting language.
+sections:
+  - title: Project Overview
+  - title: Key Accomplishments This Week
+  - title: Current Open Work / Progress Summary
+  - title: Risks and Blockers
+  - title: Planned Work for Next Week
+  - title: Overdue / Attention Items
+  - title: Supporting Notes from Uploaded Documents
