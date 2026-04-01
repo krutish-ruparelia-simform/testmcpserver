@@ -108,6 +108,50 @@ Use the included `claude_code_mcp.json` as a starting point.
 - Azure App Service
 - ECS / Fargate
 
+## Azure App Service Deployment
+
+### Option 1: Deploy using Azure CLI
+
+```bash
+# Login to Azure
+az login
+
+# Create a resource group
+az group create --name myResourceGroup --location eastus
+
+# Create an App Service plan
+az appservice plan create --name myAppServicePlan --resource-group myResourceGroup --sku B1 --is-linux
+
+# Create the web app
+az webapp create --resource-group myResourceGroup --plan myAppServicePlan --name my-unique-app-name --runtime "PYTHON|3.11"
+
+# Configure startup command
+az webapp config set --resource-group myResourceGroup --name my-unique-app-name --startup-file "python -m zoho_weekly_report_mcp.server"
+
+# Deploy from GitHub (configure GitHub first in Azure Portal)
+az webapp deployment source config --resource-group myResourceGroup --name my-unique-app-name --repo-url https://github.com/krutishsimform/testmcpserver --branch main --manual-integration
+```
+
+### Option 2: Deploy using Docker Container
+
+```bash
+# Create a Web App for Containers
+az webapp create --resource-group myResourceGroup --plan myAppServicePlan --name my-unique-app-name --deployment-container-image-name mcr.microsoft.com/azure-cli/appservice:latest
+
+# Configure container settings
+az webapp config container set --resource-group myResourceGroup --name my-unique-app-name --container-generic-config '{"image":"YOUR_DOCKERHUB_IMAGE:TAG","startupFile":""}'
+```
+
+### Environment Variables
+
+Set these in Azure Portal > Configuration > Application settings:
+
+- `ZOHO_API_BASE`
+- `ZOHO_PORTAL_ID`
+- `ZOHO_AUTH_TOKEN`
+- `MCP_HOST` (default: 0.0.0.0)
+- `MCP_PORT` (default: 8000)
+
 ## Suggested next extension
 
 The final production version should usually add:
