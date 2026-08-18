@@ -1,3 +1,5 @@
+[![MseeP.ai Security Assessment Badge](https://mseep.net/pr/krutish-ruparelia-simform-testmcpserver-badge.png)](https://mseep.ai/app/krutish-ruparelia-simform-testmcpserver)
+
 # Zoho Weekly Report MCP
 
 A custom MCP server and Claude-ready plugin scaffold for generating weekly project reports from:
